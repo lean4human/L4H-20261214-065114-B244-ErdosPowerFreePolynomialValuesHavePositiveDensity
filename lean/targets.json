@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9fa93922843d425178fac25a9fa87595ba6256ff49e50e6f2eb532adeb258701",
-      "source": {
-        "revision": "275ee37119a316a522cebf4fa1e0a6e9bded8b5f",
-        "path": "README.md",
-        "sha256": "6480d93712927a707762078e4685a10113f808b63e2e571f161ef82b7503ebaf",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Some Recent Advances and Current Problems in Number Theory (1965), section 6, printed p. 219, the density conjecture following the infinitude theorem. The selected scope is the first question of Erdős Problems no. 978.",
-        "prior_credit": "Erdős established infinitude in 1953 and stated the density expectation in his 1965 survey. The index and Reuss credit Hooley with the asymptotic. Reuss’s Theorem 2 gives the integer-input count with a power-saving error term. The 2026 OpenAI preprint also covers this case in Corollary 1.3 using Reuss’s estimate."
-      },
       "reading": {
         "en": {
           "statement": "Let $f\\in\\mathbb{Z}[X]$ satisfy the assumptions below, and let $A_f$ be the set of positive integers $n$ such that $p^{k-1}\\nmid f(n)$ for every prime $p$. Does $A_f$ have positive natural density? The conjecture asserts that there is a real number $\\delta>0$ with\n$$\n\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in A_f:1\\le n\\le N\\}}{N}=\\delta.\n$$",
@@ -35,7 +23,43 @@
           "title": "多项式无高次幂因子值的正密度",
           "value": "将索引所载的密度问题形式化，明确计数比例须收敛到正数，也使读者能核对次数条件如何排除固定素数幂除数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "三次包含在内且要求指数二，次数二、四、八排除。窗口一至 N 包含两个正端点，零输入和零值排除。N=0 的单点不改变趋于无穷的极限。",
+        "correspondence": {
+          "conclusion": "闭合目标断言每个合格 f 都有自己的正实数极限。书面成果给出肯定方向；Lean 冻结声明允许提交目标证明或目标否定的证明。",
+          "correspondence": "Lean 的整数求值与素数幂整除、正整数窗口和实数极限逐项对应冻结双语原稿。固定形式化的 HasPosDensity 使用零至 N−1 的窗口，和本站窗口的端点误差除以 N 后趋零。",
+          "definitions": "k 是 f 的次数。A_f 是使 p 的 k−1 次幂对每个素数 p 均不整除 f(n) 的正整数输入集合。双语题面将自然密度写成计数与窗口大小之比的真实极限。",
+          "hypotheses": "两种语言和 Lean 共同采用整系数环中的不可约、首项为正、次数至少三、排除所有二幂次数。Lean 也检查零指数，因次数大于二已蕴含次数不为一，所以等价。",
+          "reviewer": "site-review-DlpQObWiciW7Z_YAHPG8z5IiUp1wzSSwW8KJkRSNkBA",
+          "scope": "本站采用固定索引第 978 题 (i)。1953 年论文还允许部分可约多项式，1953 与 1965 年均讨论局部可容许的二幂次数。第 (ii) 问的指数为 k−2 且问无穷性，第 (iii) 问专问 n⁴+2 的平方自由值。",
+          "source_statement": "Paul Erdős 1965 年第 6 节印本第 219 页在无穷性后写道 “We would expect that the density of the integers for which f(n) is (k − 1)-th power-free is positive, but I could not prove this.” 固定 E978 网页第 400–401 行给出此次采用的第一问与其共同假设。"
+        },
+        "dependencies": "整系数正次数不可约推出本原。固定除数整除 k!，Legendre 估值得到各 p 的 vₚ(k!)<k−1。Reuss arXiv:1307.2802v1 定理 2 的局部假设因此成立，整数计数的渐近式给出目标。",
+        "domains": "f 取 ℤ[X]，k、二幂指数、N、n 和素数 p 从自然数取值，n 受正整数窗口限制。整除与求值在 ℤ，比例与密度在 ℝ。",
+        "evidence": {
+          "audit_sha256": "0614ffb906a37c2dbd4f4e5a451225d1a348c5cfa1b5f22b1e5dc4b4c444d5d8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a702bf719a11936892d57ca62b470c36c70e40df077c66a9b356eaabc689ed3a"
+        },
+        "nonvacuity": "X³+2 满足全部前提，n=1 的值为三，展示域与筛选均有实例。一般 f 的极限严格正性来自每个局部 Euler 因子的正性及其乘积收敛。",
+        "preparer": "site-publication-275ee37119a316a522cebf4fa1e0a6e9bded8b5f",
+        "reviewer": "site-review-DlpQObWiciW7Z_YAHPG8z5IiUp1wzSSwW8KJkRSNkBA",
+        "source_sha256": "6480d93712927a707762078e4685a10113f808b63e2e571f161ef82b7503ebaf",
+        "target_digest": "9fa93922843d425178fac25a9fa87595ba6256ff49e50e6f2eb532adeb258701"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some Recent Advances and Current Problems in Number Theory (1965), section 6, printed p. 219, the density conjecture following the infinitude theorem. The selected scope is the first question of Erdős Problems no. 978.",
+        "path": "README.md",
+        "prior_credit": "Erdős established infinitude in 1953 and stated the density expectation in his 1965 survey. The index and Reuss credit Hooley with the asymptotic. Reuss’s Theorem 2 gives the integer-input count with a power-saving error term. The 2026 OpenAI preprint also covers this case in Corollary 1.3 using Reuss’s estimate.",
+        "revision": "275ee37119a316a522cebf4fa1e0a6e9bded8b5f",
+        "sha256": "6480d93712927a707762078e4685a10113f808b63e2e571f161ef82b7503ebaf"
+      },
+      "state": "ready",
+      "target_digest": "9fa93922843d425178fac25a9fa87595ba6256ff49e50e6f2eb532adeb258701"
     }
   }
 }
